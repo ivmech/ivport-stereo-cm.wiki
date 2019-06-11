@@ -1,0 +1,57 @@
+__TOC__
+
+==Ivport Stereo CM Description==
+'''Ivport Stereo CM''' is breakout board that you can plug a Raspberry Pi Compute Modules into.
+It comes with '''two Camera''' ports, '''10/100M Ethernet''', '''dual USB 2.0''' ports, Classic Raspberry Pi GPIO header, '''HDMI''' output, microSD slot and '''PoE (Power over Ethernet) support'''. It is also compatible with sorts of '''Raspberry Pi HATs'''.
+
+
+Raspberry Pi Compute Module, camera modules, camera ribbon cables, and power cable are needed.
+
+===Ivport Stereo CM Picture===
+
+[[images/ivport_scm_01.jpg]]
+
+[[images/ivport_scm_02.jpg]]
+
+===Ivport Stereo CM Input Outputs===
+
+[[images/ivport_scm_labelled_02.png]]
+
+===Ivport Stereo CM Features===
+
+'''Video'''
+* 2 × 15-pin MIPI Camera Serial Interface
+* 1 × full size HDMI
+
+'''GPIO'''
+* Classic Raspberry Pi 40-pin GPIO header
+* For connecting sorts of Raspberry Pi HATs
+
+'''Connectivity'''
+* 10/100 BaseT Ethernet socket
+* 2 x USB 2.0 Connector
+
+'''SD card support'''
+* Micro SD format for loading operating system and data storage
+
+'''Input power'''
+* 5V/2A DC via JST connector (USB to JST cable comes together)
+* Power over Ethernet (PoE)–enabled (requires separate Ivport Stereo PoE HAT)
+* 5V DC via GPIO header
+
+'''Software'''
+* Rasbian
+
+==Accessories==
+
+==Tips and Pointers==
+
+===Classic Raspberry Pin GPIO Pin Usage===
+There are several precautions that need to me taken when working with the expansion headers to prevent damage to the board.<br>
+
+ALL VOLTAGE LEVELS ARE 3.3V MAX. APPLICATION OF 5V TO ANY I/O PIN WILL DAMAGE THE PROCESSOR AND VOID THE WARRANTY.<br>
+
+1) Do not apply any voltages to any GPIO pins when the board is not powered on.<br>
+2) If you are applying signals from other boards into the expansion headers, make sure you power the board up after you power up the Ivport Stereo CM or make the connections after power is applied on both boards.<br>
+
+If you have questions on any of this, you can contact [mailto:bilgi@ivmech.com Ivmech Mechatronics].

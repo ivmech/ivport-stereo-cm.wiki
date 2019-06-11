@@ -1,0 +1,19 @@
+== Technical FAQs ==
+
+This page gives short answers to some of the more commonly asked technical questions about the Ivport Stereo CM. More details on these topics can be found in the rest of the documentation.
+
+=== Why does my Ivport Stereo CM not start up/boot? ===
+
+Ivport Stereo CM is breakout board for Raspberry Pi Compute Modules. We have full instructions for setting up your Ivport Stereo CM [[System-Reference-Manual]], if it still will not boot, you will find advice on what to do in the [https://www.raspberrypi.org/forums/viewtopic.php?f=28&t=58151 troubleshooting post on Raspberry Pi forum].
+
+=== What differences are there in the GPU between different Compute Module models? ===
+
+All of the Raspberry Pi Compute Module models use the same GPU, the Videocore4. Since the GPU provides the camera and display interfaces, codecs, 2D/3D graphics, etc., this means all Raspberry Pi CMs have the same capabilities. The real difference between models is the type of ARM core used, and the additional peripherals that are attached, e.g. connectivity, USB ports, etc.
+
+=== Why is my Ivport Stereo CM hot? ===
+
+All electronics give off heat, and the Ivport Stereo CM is no exception. The latest model of Raspberry Pi Compute Module (CM+) has heat-spreading technology to use the entire PCB and connectors as a heatsink to dissipate excess energy. This means that except in exceptional conditions, you are unlikely to need a heatsink on the SoC or the Ethernet hub chip. You can still add a heatsink if you wish, and this may prevent thermal throttling by keeping the chips below the throttling temperature (see the paragraph on clock speed).
+
+=== I keep getting a lightning bolt symbol and messages about power… ===
+
+Raspberry Pi Compute Module models have circuity to detect drops of the incoming power supply voltage below around 4.65V. If such a drop happens, the lightning bolt warning icon will appear, and a message will be sent to the system log. Below this voltage, there is no guarantee the Compute Module will work correctly; it may result in the device locking up, or bad SD card writes, USB device failure, Ethernet dropping out, etc. We recommend a good-quality 5V power supply, 2A for the Ivport Stereo CM, with a thick copper supply cable. The cable itself can be very important: often the cheaper cables use very thin copper wire, which can cause a significant voltage drop.
