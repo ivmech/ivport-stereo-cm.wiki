@@ -98,7 +98,7 @@ In the box you will find three main items as shown in '''Figure 1'''.
 
 [[images/ivport_scm_box.jpg|600x400px]]
 
-===== Figure 1. In The Box ===== 
+''' Figure 1. In The Box '''
 
 == 2.2 Required Accessories ==
 
@@ -138,7 +138,7 @@ Raspberry Pi CM1, CM3, CM3 Lite, CM3+ and CM3+ Lite which are as shown in '''Fig
 
 [[images/compute_modules.jpg|600x400px]]
 
-===== Figure 2. Compatible Compute Module Models ===== 
+''' Figure 2. Compatible Compute Module Models '''
 
 ==== Compute Module Attaching ====
 
