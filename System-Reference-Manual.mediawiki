@@ -132,10 +132,53 @@ In the box you will find three main items as shown in '''Figure 1'''.
 
 == 2.3 Connecting Up the Board ==
 
-=== 2.3.1 Raspberry Pi Compute Module ===
+=== 2.3.1 Compute Module Attaching and Enabling Peripherals ===
 
-Raspberry Pi CM1, CM3, CM3 Lite, CM3+ and CM3+ Lite which are as shown in '''Figure 2''' are fully compatible. There are also Rasppberry Pi Foundation’s Compute Modules which are equipped with eMMC (8GB, 16GB, 32GB versions). If you suppose to use these eMMC-equipped Compute Modules, you will not be able to use microSD card slot.
+Raspberry Pi CM1, CM3, CM3 Lite, CM3+ and CM3+ Lite which are as shown in '''Figure 2''' are fully compatible. There are also Rasppberry Pi Foundation’s Compute Module models which are equipped with eMMC (8GB, 16GB, 32GB versions). If you suppose to use these eMMC-equipped Compute Modules, you will not be able to use microSD card slot.
 
 [[images/compute_modules.jpg|600x400px]]
 
 '''Figure 2. Compatible Compute Module Models '''
+
+==== Compute Module Attaching ====
+
+==== Enabling Peripherals ====
+
+On a Pi or Compute Module there are several files in the first FAT partition of the SD/eMMC that are binary 'Device Tree' files. These binary files (usually with extension .dtb) are compiled from human readable text descriptions (usually files with extension .dts) by the Device Tree compiler.
+
+NOTE dt-blob.bin by default does not exist as there is a 'default' version compiled into start.elf, but for Compute Module projects it will often be necessary to provide a dt-blob.bin (which overrides the default built-in file).
+
+Note that dt-blob.bin is in compiled device tree format, but is only read by the GPU firmware to set up functions exclusive to the GPU - see below.
+
+=== 2.3.2 Enabling Peripherals Detailed Guide ===
+
+The Compute Module (CM) and Compute Module 3 (CM3) contain the Raspberry Pi BCM2835 (or BCM2837 for CM3) system on a chip (SoC) or 'processor', memory, and eMMC. The eMMC is similar to an SD card but is soldered onto the board. Unlike SD cards, the eMMC is specifically designed to be used as a disk and has extra features that make it more reliable in this use case. Most of the pins of the SoC (GPIO, two CSI camera interfaces, two DSI display interfaces, HDMI etc) are freely available and can be wired up as the user sees fit (or, if unused, can usually be left unconnected). The Compute Module is a DDR2 SODIMM form-factor-compatible module, so any DDR2 SODIMM socket should be able to be used (note the pinout is NOT the same as an actual SODIMM memory module).
+
+This guide first explains the boot process and how Device Tree is used to describe attached hardware; these are essential things to understand when using the Compute Module. It then provides a worked example of attaching an I2C and an SPI peripheral to a CMIO (or CMIO V3 for CM3) Board and creating the Device Tree files necessary to make both peripherals work under Linux, starting from a vanilla Raspbian OS image.
+
+==== Device Tree ====
+Device Tree is a special way of encoding all the information about the hardware attached to a system (and consequently required drivers).
+
+On a Pi or Compute Module there are several files in the first FAT partition of the SD/eMMC that are binary 'Device Tree' files. These binary files (usually with extension .dtb) are compiled from human readable text descriptions (usually files with extension .dts) by the Device Tree compiler.
+
+On a standard Raspbian image in the first (FAT) partition you will find two different types of device tree files, one is used by the GPU only and the rest are standard ARM device tree files for each of the BCM283x based Pi products:
+
+* dt-blob.bin (used by the GPU)
+* bcm2708-rpi-b.dtb (Used for Pi model A and B)
+* bcm2708-rpi-b-plus.dtb (Used for Pi model B+ and A+)
+* bcm2709-rpi-2-b.dtb (Used for Pi 2 model B)
+* bcm2710-rpi-3-b.dtb (Used for Pi 3 model B)
+* bcm2708-rpi-cm.dtb (Used for Pi Compute Module)
+* bcm2710-rpi-cm3.dtb (Used for Pi Compute Module 3)
+
+NOTE dt-blob.bin by default does not exist as there is a 'default' version compiled into start.elf, but for Compute Module projects it will often be necessary to provide a dt-blob.bin (which overrides the default built-in file).
+
+Note that dt-blob.bin is in compiled device tree format, but is only read by the GPU firmware to set up functions exclusive to the GPU - see below.
+
+A guide to creating dt-blob.bin is here. A comprehensive guide to the Linux Device Tree for Raspberry Pi is here.
+
+During boot, the user can specify a specific ARM device tree to use via the  device_tree parameter in config.txt, for example adding the line  device_tree=mydt.dtb to config.txt where mydt.dtb is the dtb file to load instead of one of the standard ARM dtb files. While a user can create a full device tree for their Compute Module product, the recommended way to add hardware is to use overlays (see next section).
+
+In addition to loading an ARM dtb, start.elf supports loading additional Device Tree 'overlays' via the dtoverlay parameter in config.txt, for example adding as many dtoverlay=myoverlay lines as required as overlays to  config.txt, noting that overlays live in /overlays and are suffixed  -overlay.dtb e.g. /overlays/myoverlay-overlay.dtb. Overlays are merged with the base dtb file before the data is passed to the Linux kernel when it starts.
+
+Overlays are used to add data to the base dtb that (nominally) describes non board-specific hardware. This includes GPIO pins used and their function, as well as the device(s) attached, so that the correct drivers can be loaded. The convention is that on a Raspberry Pi, all hardware attached to the Bank0 GPIOs (the GPIO header) should be described using an overlay. On a Compute Module all hardware attached to the Bank0 and Bank1 GPIOs should be described in an overlay file. You don't have to follow these conventions: you can roll all the information into one single dtb file, as previously described, replacing bcm2708-rpi-cm.dtb. However, following the conventions means that you can use a 'standard' Raspbian release, with its standard base dtb and all the product-specific information contained in a separate overlay. Occasionally the base dtb might change - usually in a way that will not break overlays - which is why using an overlay is suggested.
