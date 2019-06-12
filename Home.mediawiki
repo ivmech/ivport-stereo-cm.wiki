@@ -2,10 +2,20 @@ __TOC__
 
 ==Ivport Stereo CM Description==
 '''Ivport Stereo CM''' is breakout board that you can plug a Raspberry Pi Compute Modules into.
-It comes with '''two Camera''' ports, '''10/100M Ethernet''', '''dual USB 2.0''' ports, Classic Raspberry Pi GPIO header, '''HDMI''' output, microSD slot and '''PoE (Power over Ethernet) support'''. It is also compatible with sorts of '''Raspberry Pi HATs'''.
-
+It comes with '''two Camera''' ports and enables you to use stereo recording and capturing modes simultaneously unlike at full fps Ivport Multiplexer. It has also '''10/100M Ethernet''', '''dual USB 2.0''' ports, Classic Raspberry Pi GPIO header, '''HDMI''' output, microSD slot and '''PoE (Power over Ethernet) support'''. It is also compatible with sorts of '''Raspberry Pi HATs'''.
 
 Raspberry Pi Compute Module, camera modules, camera ribbon cables, and power cable are needed.
+
+* Compatible Camera Modules
+** Raspberry Pi Camera Module V1.3 (OV5647 sensor)
+** Raspberry Pi Camera Module V2 (Sony IMX 219 sensor)
+
+* Compatible Compute Modules
+** Raspberry Pi CM1
+** Raspberry Pi CM3 (eMMC equipped)
+** Raspberry Pi CM3 Lite
+** Raspberry Pi CM3+ (eMMC equipped)
+** Raspberry Pi CM3+ Lite
 
 ===Ivport Stereo CM Picture===
 
